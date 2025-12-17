@@ -1,3 +1,44 @@
+# Omni's QMK Firmware - Moonlander with Rainbow Home Row Animation
+
+This fork adds a **rainbow SWIRL animation** to the Moonlander home row keys, inspired by the Glove80 configuration.
+
+## Custom Features
+
+### Rainbow Home Row Animation (Moonlander)
+
+**Keymap:** `dvorak-macos-media-rainbow`
+
+Adds a continuously cycling rainbow animation to the 8 home row modifier keys:
+- **Left hand**: A, O, E, U
+- **Right hand**: H, T, N, S
+
+The animation:
+- Only runs on Layer 0 (base Dvorak layer)
+- Smoothly cycles through the full rainbow spectrum
+- Animation speed: moderate (configurable in keymap.c line 217)
+- All other layer colors and functionality remain unchanged
+
+**Implementation:** Custom RGB Matrix code in `rgb_matrix_indicators_user()` that maps to the correct LED indices [7, 12, 17, 22, 43, 48, 53, 58] based on the keyboard's ledmap.
+
+### Building the Custom Keymap
+
+```bash
+cd qmk_firmware
+./build-moonlander.sh
+```
+
+Output: `zsa_moonlander_reva_dvorak-macos-media-rainbow.bin`
+
+### Flashing
+
+```bash
+cd ~/Desktop
+# Press reset button on Moonlander
+dfu-util -d 0483:df11 -a 0 -s 0x08000000:leave -D moonlander-rainbow.bin
+```
+
+---
+
 # ZSA's fork of QMK Firmware
 
 [![Current Version](https://img.shields.io/github/tag/zsa/qmk_firmware.svg)](https://github.com/zsa/qmk_firmware/tags)
